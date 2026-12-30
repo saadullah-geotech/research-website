@@ -38,7 +38,7 @@ window.CONTENT = {
     "font": "Source Sans"
   },
   "text": {
-    "homeTitle": "We study how soils and recycled aggregates carry load, deform and erode",
+    "homeTitle": "We study how soils and aggregates carry load, deform and erode",
     "groundTitle": "Where our work sits in the ground",
     "researchIntro": "We test soils and pavement materials in the laboratory and the field to find out what controls their deformation, strength and erosion, and we turn the results into methods engineers can design with.",
     "labTitle": "Laboratory and equipment",
