@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Group | GeoMASS</title>
+<meta name="description" content="Dr. Saad Ullah, Assistant Professor of geotechnical engineering at SIUE, his students and co-authors, and how to join the group.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="group">
+<header class="top" id="top"></header>
+<main>
+<style>
+.pi{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:start}.pic{aspect-ratio:4/5;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:750;font-stretch:80%;font-size:110px;overflow:hidden}.pic img{width:100%;height:100%;object-fit:cover}
+.pi .role{font-weight:600;margin:8px 0 20px}.pi .ln{display:flex;flex-wrap:wrap;gap:0 22px;margin-top:14px}.pi .ln a{padding:8px 0}
+#ppl h2:not(:first-child){margin-top:52px}.ppl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:28px}.ppl .pic{aspect-ratio:1;font-size:52px;background:#fff;color:var(--ink);border:1.5px solid var(--ink);margin-bottom:12px}.ppl p{font-size:15.5px;line-height:1.45;margin-top:4px}
+@media(max-width:900px){.ppl{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.pi{grid-template-columns:minmax(0,1fr)}.pi>.pic{max-width:220px}}
+</style>
+<section><div class="w pi" id="pi"></div></section>
+<section style="background:var(--tint)"><div class="w" id="ppl"></div></section>
+<section><div class="w"><h2 data-t="joinTitle"></h2><div id="join" style="margin:16px 0 20px"></div><p id="ct"></p></div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), ini = n => n.split(',')[0].split(' ').map(x => x[0]).join('').slice(0, 3), pic = p => p.photo ? `<img src="${src(p.photo)}" alt="${esc(p.name)}">` : `<span aria-hidden="true">${esc(ini(p.name))}</span>`;
+  $('pi').innerHTML = `<div class="pic"${E('pi.photo')}>${pic(PI)}</div><div><h1${E('pi.name')}>${esc(PI.name)}</h1><p class="role"${E('pi.role')}>${esc(PI.role)}</p><div${E('pi.bio')}>${paras(PI.bio)}</div><div class="ln"${E('site.links')}>${SITE.links.map(l => `<a href="${link(l.url)}">${esc(l.label)}</a>`).join('')}</div></div>`;
+  $('ppl').innerHTML = [['current', 'Group members'], ['alumni', 'Alumni'], ['coauthor', 'Co-authors']].map(([g, h]) => [h, PEOPLE.map((p, i) => [p, i]).filter(([p]) => p.group === g)]).filter(([, l]) => l.length)
+    .map(([h, l]) => `<h2>${h}</h2><div class="ppl">${l.map(([p, i]) => `<div${E('people.' + i)}><div class="pic">${pic(p)}</div><h3>${p.url ? `<a href="${link(p.url)}">${esc(p.name)}</a>` : esc(p.name)}</h3>${p.role ? `<p>${esc(p.role)}</p>` : ''}<p class="mute">${esc(p.topic)}</p></div>`).join('')}</div>`).join('');
+  $('join').innerHTML = paras(TEXT.joinText); if (DRAFT) $('join').dataset.e = 'text.joinText';
+  const li = SITE.links.find(l => /linkedin/i.test(l.url));
+  $('ct').innerHTML = SITE.email ? `<a class="btn solid" href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a>` : li ? `<a class="btn solid" href="${link(li.url)}">Contact Dr. Ullah on LinkedIn</a>` : '';
+}
+</script>
+</body>
+</html>

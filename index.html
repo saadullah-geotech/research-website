@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GeoMASS | Mechanics of Aggregate and Soil Structure</title>
+<meta name="description" content="GeoMASS, Mechanics of Aggregate and Soil Structure: the research group of Dr. Saad Ullah at Southern Illinois University Edwardsville: reclaimed asphalt base courses, foamed glass aggregate, bridge scour, critical state soil mechanics and free online soil model tools.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="index">
+<header class="top" id="top"></header>
+<main>
+<style>
+.hero .w{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(24px,4vw,60px);align-items:center;padding-block:clamp(32px,4.5vw,64px)}
+.hero p{font-size:19px;margin-top:20px}.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.rig{background:#fff;color:var(--ink);border:1.5px solid var(--ink);padding:18px 18px 14px}.rig .row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;margin-bottom:10px}.rig .row>div:last-child{flex:1 1 200px}
+.rig output{font-weight:700}
+.ground{padding:0;border-block:1.5px solid var(--ink);background:#fff}.ground svg{display:block;width:100%}
+.ground a{cursor:pointer}.ground .dot{fill:#000}.ground .let2{font-family:Arial,sans-serif;font-weight:700;text-anchor:middle;fill:#fff}.ground a:hover .dot,.ground a:focus-visible .dot{fill:#c8102e}.ground a:hover .box,.ground a:focus-visible .box{stroke:#c8102e;stroke-width:4}.ground a:focus-visible,.ground #truck:focus-visible{outline:3px solid #1f63a8;outline-offset:3px}#truck{cursor:pointer}.ground #truck:focus:not(:focus-visible){outline:none}
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:30px clamp(20px,3vw,44px);margin-top:34px}.topics a{display:grid;grid-template-columns:38px minmax(0,1fr);gap:14px;text-decoration:none}.topics a:hover h3{text-decoration:underline;text-decoration-thickness:2px}
+.let{width:38px;height:38px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:18px}
+.topics p{margin-top:6px;font-size:16px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}.items{list-style:none;padding:0;margin:20px 0 22px}.items li{padding:15px 0;border-top:1px solid var(--line)}.items b{display:block;line-height:1.35;font-weight:650}
+@media(max-width:940px){.hero .w,.two{grid-template-columns:minmax(0,1fr)}.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.topics{grid-template-columns:minmax(0,1fr);gap:22px}.rig{padding:14px 10px 10px}}
+</style>
+<section class="band hero" style="padding:0"><div class="w">
+  <div>
+    <h1 data-t="homeTitle"></h1>
+    <p id="tag"></p>
+    <div class="acts"><a class="btn solid" href="tools.html">Open the soil model tools</a><a class="btn" href="research.html">See our research</a></div>
+  </div>
+  <div class="rig">
+    <div class="row"><div class="seg" role="radiogroup" aria-label="Drainage"><label><input type="radio" name="dr" value="CU" checked><span>Undrained</span></label><label><input type="radio" name="dr" value="CD"><span>Drained</span></label></div>
+      <div><label class="lab" for="ocr">Overconsolidation ratio: <output id="ocrv">1</output></label><input type="range" id="ocr" min="1" max="8" step="0.1" value="1"></div></div>
+    <div id="hp"></div>
+    <div class="key"><span><i style="color:#1f63a8"></i>Modified Cam Clay</span><span><i style="color:#c0142c"></i>CASM</span><span><i class="d"></i>Initial yield surfaces</span></div>
+  </div>
+</div></section>
+<section class="ground" aria-label="Cross-section of a road and a river bridge, lettered by research topic"><svg id="gs"></svg></section>
+<section><div class="w"><h2 data-t="groundTitle"></h2><div class="topics" id="topics"></div></div></section>
+<section style="padding-top:0"><div class="w two">
+  <div><h2>Recent papers</h2><ul class="items" id="papers"></ul><a class="btn" href="publications.html">All publications</a></div>
+  <div><h2>Group news</h2><ul class="items" id="news"></ul><a class="btn" href="activities.html">All activities</a></div>
+</div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/soil-models.js"></script>
+<script src="assets/ground.js"></script>
+<script src="assets/home.js"></script>
+</body>
+</html>

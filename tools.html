@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soil mechanics tools: Cam Clay, CASM, NorSand, SANISAND, Mohr circle | GeoMASS</title>
+<meta name="description" content="Free online triaxial test simulator for Original and Modified Cam Clay, CASM, NorSand, SANISAND, Mohr–Coulomb and Duncan–Chang, with drained and undrained tests, stress paths and CSV export, plus a Mohr circle tool.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="tools">
+<header class="top" id="top"></header>
+<main>
+<style>
+.tool{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr);gap:clamp(22px,3vw,44px);align-items:start;margin-top:28px}
+.ctl{background:var(--tint);padding:20px;border:1.5px solid var(--ink)}.ctl fieldset{border:0;margin:0 0 18px;padding:0}.ctl legend{font-weight:750;font-size:17px;padding:0;margin-bottom:8px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.g label{display:block;font-size:14.5px;line-height:1.3;margin-bottom:4px}.g>div{display:flex;flex-direction:column;justify-content:flex-end}.wide{grid-column:1/-1}
+.ck{display:flex;flex-wrap:wrap;gap:4px 20px}.ck label{display:flex;align-items:center;gap:8px;min-height:40px;font-weight:600;font-size:15px}.ck input{width:19px;height:19px;accent-color:var(--ink)}
+.msg{border:1.5px solid var(--mark);padding:10px 14px;margin-bottom:14px;background:#fff}
+.four{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 24px}
+.scr{display:grid;grid-template-columns:auto minmax(0,1fr) 112px;gap:16px;align-items:center;margin:14px 0 20px}.scr output{font-weight:650;font-size:15px}
+table{border-collapse:collapse;width:100%;font-size:16px;font-variant-numeric:tabular-nums}th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--line);text-align:right;font-weight:400}th:first-child{text-align:left}thead th{font-weight:700;border-bottom:1.5px solid var(--ink)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.pick{border:0;padding:0;margin:26px 0 0}.pick legend{padding:0;margin-bottom:8px}#models{display:flex;flex-wrap:wrap;gap:8px}.chip{cursor:pointer}.chip input{position:absolute;opacity:0}.chip span{display:inline-flex;align-items:center;gap:9px;min-height:44px;padding:0 15px 0 11px;border:1.5px solid #8b8473;border-radius:3px;font-weight:600;font-size:15.5px;background:#fff}.chip svg{width:18px;height:18px;opacity:.45}.chip input:checked+span{border-color:var(--ink);background:var(--tint);box-shadow:inset 0 0 0 1px var(--ink)}.chip input:checked+span svg{opacity:1}.chip input:focus-visible+span{outline:3px solid var(--blue);outline-offset:2px}
+.key svg{width:18px;height:18px}.stale>:not(.msg){opacity:.25;pointer-events:none}.note{grid-column:1/-1;font-size:14.5px;line-height:1.4;color:var(--mute);margin:0}
+.grp{margin:0;padding:0;border-top:1px solid #cdb67c}.grp summary{font-size:16.5px;font-weight:700;padding:12px 0;min-height:44px}.grp[open]{padding-bottom:16px}#groups{margin-bottom:16px}[hidden]{display:none!important}
+details h3{margin-top:26px}.scroll{overflow-x:auto}#res table{min-width:460px}
+details{border-top:1.5px solid var(--ink);margin-top:30px;padding-top:6px}summary{cursor:pointer;font-weight:700;font-size:18px;padding:10px 0}.eq{font:italic 19px/1.7 "STIX Two Text",Georgia,serif;margin:4px 0 14px;padding-left:18px;border-left:4px solid var(--accent);max-width:none;overflow-x:auto}
+.jump{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.mo{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:24px;align-items:start}
+@media(max-width:1000px){.tool{grid-template-columns:minmax(0,1fr)}.g.t3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:640px){.four,.mo{grid-template-columns:minmax(0,1fr)}.g.t3{grid-template-columns:repeat(2,minmax(0,1fr))}.scr{grid-template-columns:auto minmax(0,1fr)}.scr output{grid-column:1/-1}}
+</style>
+<section class="band"><div class="w"><h1>Soil mechanics tools</h1><p class="lead" data-t="toolsIntro"></p><div class="jump"><a class="btn" href="#triaxial">Triaxial test simulator</a><a class="btn" href="#mohr">Mohr circle</a></div></div></section>
+
+<section id="triaxial"><div class="w"><h2>Triaxial test simulator: seven soil models</h2>
+<p style="margin-top:14px">Run a triaxial compression test on up to four soil models at once and compare them. Change any value and the plots update.</p>
+<fieldset class="pick"><legend class="lab">Models</legend><div id="models"></div></fieldset>
+<div class="tool"><form class="ctl" id="f" onsubmit="return false">
+ <fieldset><legend>Soil</legend><label class="lab" for="preset" style="display:block;margin-bottom:4px">Start from an example</label><select id="preset"></select><p class="small mute" style="margin-top:6px;line-height:1.4">Example values are illustrative. Replace them with your own calibration.</p></fieldset>
+ <fieldset><legend>Test</legend><div class="seg" role="radiogroup" aria-label="Test type" style="margin-bottom:12px"><label><input type="radio" name="dr" id="drCU" value="CU" checked><span>Undrained</span></label><label><input type="radio" name="dr" id="drCD" value="CD"><span>Drained</span></label><label><input type="radio" name="dr" id="drCP" value="CP"><span>Constant <span class="m">p′</span></span></label></div><div class="g t3" id="g-test"></div></fieldset>
+ <p class="lab" style="margin-bottom:8px">Soil parameters</p><div id="groups"></div>
+ <p class="small mute" id="phi"></p>
+</form>
+<div><div class="msg" id="msg" role="status" hidden></div>
+ <div class="key" id="key" style="align-items:center"></div>
+ <div class="scr"><button type="button" id="play">Play test</button><input type="range" id="at" min="0" max="1000" value="1000" aria-label="Axial strain shown"><output id="atv"></output></div>
+ <div class="four"><div id="pa"></div><div id="pb"></div><div id="pc"></div><div id="pd"></div></div>
+ <h3 style="margin:30px 0 6px">Results</h3><div class="scroll" id="res"></div>
+ <div class="acts"><button type="button" id="cp">Copy data for Excel</button><button type="button" id="dl">Download CSV</button><button type="button" id="ln">Copy link to this setup</button></div>
+</div></div>
+<details><summary>Equations, assumptions and references</summary>
+<p>Each model is solved for one uniform element under axial compression with constant cell pressure (drained and undrained) or constant <span class="m">p′</span>. Stresses are effective, compression is positive and strains are natural (logarithmic). η = q/p′, e is void ratio, v = 1 + e, ψ is the state parameter (void ratio minus critical state void ratio at the same p′) and p<sub>a</sub> = 100 kPa. K and G are linked by the same Poisson's ratio relation in every model except Duncan–Chang.</p>
+<h3>Cam Clay models and CASM</h3><p class="eq">v = N − λ ln p′ (normal compression)&emsp; K = v p′/κ&emsp; G = 3(1 − 2ν′)K / 2(1 + ν′)<br>dp′<sub>c</sub>/p′<sub>c</sub> = v dε<sub>v</sub><sup>p</sup> / (λ − κ)&emsp; critical state: q = Mp′, v = N − (λ − κ) ln r − λ ln p′</p>
+<p class="eq">Original Cam Clay: q = Mp′ ln(p′<sub>c</sub>/p′)&emsp; dε<sub>v</sub><sup>p</sup>/dε<sub>q</sub><sup>p</sup> = M − η&emsp; r = e = 2.718<br>Modified Cam Clay: q² = M² p′(p′<sub>c</sub> − p′)&emsp; dε<sub>v</sub><sup>p</sup>/dε<sub>q</sub><sup>p</sup> = (M² − η²)/2η&emsp; r = 2<br>CASM: (q / Mp′)<sup>n</sup> = −ln(p′/p′<sub>c</sub>) / ln r<br>&emsp;Arroyo and Gens (2021): dε<sub>v</sub><sup>p</sup>/dε<sub>q</sub><sup>p</sup> = (m − 1)(M<sup>m</sup> − η<sup>m</sup>) / (m η<sup>m−1</sup>)<br>&emsp;Rowe, as in Yu (1998): dε<sub>v</sub><sup>p</sup>/dε<sub>q</sub><sup>p</sup> = 9(M − η)/(9 + 3M − 2Mη)</p>
+<p>The flow rule of CASM controls how strains develop. It does not change the critical state strength or the undrained stress path. With m = 2 the 2021 rule is the same as the flow rule of Modified Cam Clay. The button beside <span class="m">m</span> finds the value for which one-dimensional compression of normally consolidated soil keeps the <span class="m">K<sub>0</sub></span> you enter.</p>
+<h3>NorSand</h3><p class="eq">η = M<sub>i</sub>[1 − ln(p′/p<sub>i</sub>)]&emsp; dε<sub>v</sub><sup>p</sup>/dε<sub>q</sub><sup>p</sup> = M<sub>i</sub> − η&emsp; e<sub>c</sub> = Γ − λ ln p′<br>M<sub>i</sub> = M − N χ<sub>i</sub>|ψ<sub>i</sub>|&emsp; χ<sub>i</sub> = χ<sub>tc</sub>/(1 − λχ<sub>tc</sub>/M)&emsp; ψ<sub>i</sub> = e − e<sub>c</sub>(p<sub>i</sub>)<br>dp<sub>i</sub>/p<sub>i</sub> = H (p′/p<sub>i</sub>)² [exp(−χ<sub>i</sub>ψ<sub>i</sub>/M<sub>i</sub>) − p<sub>i</sub>/p′] dε<sub>q</sub><sup>p</sup>&emsp; H = H<sub>0</sub> − H<sub>ψ</sub>ψ&emsp; G = G<sub>ref</sub>(p′/p<sub>a</sub>)<sup>b</sup></p>
+<p>Only the outer yield surface is included. The internal cap, principal stress rotation and the optional extra softening term are not, so loose undrained tests may soften more slowly than published calibrations that use that term. χ<sub>i</sub> is limited to 1.25χ<sub>tc</sub>, and the test stops if M<sub>i</sub> or H is no longer positive. Published versions differ slightly: some divide by M instead of M<sub>i</sub> in the exponent. Results can therefore differ from other NorSand programs.</p>
+<h3>SANISAND, Dafalias and Manzari (2004)</h3><p class="eq">yield: η = α + m&emsp; dη = h(M<sup>b</sup> − η) dε<sub>q</sub><sup>p</sup>&emsp; dε<sub>v</sub><sup>p</sup>/dε<sub>q</sub><sup>p</sup> = A<sub>0</sub>(M<sup>d</sup> − η)<br>M<sup>b</sup> = M exp(−n<sup>b</sup>ψ)&emsp; M<sup>d</sup> = M exp(n<sup>d</sup>ψ)&emsp; e<sub>c</sub> = e<sub>0</sub> − λ<sub>c</sub>(p′/p<sub>a</sub>)<sup>ξ</sup><br>h = G<sub>0</sub>h<sub>0</sub>(1 − c<sub>h</sub>e)(p′/p<sub>a</sub>)<sup>−½</sup>/(α − α<sub>in</sub>)&emsp; G = G<sub>0</sub>p<sub>a</sub> (2.97 − e)²/(1 + e) (p′/p<sub>a</sub>)<sup>½</sup></p>
+<p>Loading starts from isotropic stress, so α<sub>in</sub> = 0. The fabric terms of the model only act after a load reversal and are left out. The starting values are those of an OpenSees example. The model needs c<sub>h</sub>e below 1.</p>
+<h3>Mohr–Coulomb</h3><p class="eq">q = [6 sin φ′ p′ + 6c′ cos φ′]/(3 − sin φ′)&emsp; dε<sub>v</sub><sup>p</sup>/dε<sub>q</sub><sup>p</sup> = −6 sin ψ<sub>d</sub>/(3 − sin ψ<sub>d</sub>)</p>
+<p>Linear elastic below failure and perfectly plastic at failure. With a dilation angle ψ<sub>d</sub> above zero, the undrained strength grows without limit, which is unrealistic. Use zero for undrained tests.</p>
+<h3>Duncan–Chang, E–B form</h3><p class="eq">E<sub>t</sub> = (1 − R<sub>f</sub>S)² K p<sub>a</sub>(σ′<sub>3</sub>/p<sub>a</sub>)<sup>n</sup>&emsp; B = K<sub>b</sub> p<sub>a</sub>(σ′<sub>3</sub>/p<sub>a</sub>)<sup>m</sup><br>S = q/q<sub>f</sub>&emsp; q<sub>f</sub> = (2c′ cos φ′ + 2σ′<sub>3</sub> sin φ′)/(1 − sin φ′)</p>
+<p>A nonlinear elastic model for drained loading. It cannot predict dilation or softening. The curve is held at q<sub>f</sub> once the strength is reached. B is kept at or above E<sub>t</sub>/3, and φ′ does not change with confining stress.</p>
+<h3>Reading the results</h3><p>When models soften after the peak, real specimens usually form shear bands, so the curve after the peak describes a uniform element and not a real specimen. Models with the same critical state ratio M can still end at different strengths in undrained tests, because each has its own critical state line in void ratio.</p>
+<h3>Checks</h3><p>Results were compared with separately written solvers over a wide range of soils, stresses and densities. For every model, deviator stress agreed within about 0.1% of its largest value and volumetric strain within 0.02 percentage points. Modified Cam Clay also reproduces the published triaxial benchmark in the Itasca documentation. SANISAND agrees with the ManzariDafalias material in OpenSees within 0.5% in drained tests and 3% in undrained tests, from 200 kPa up to 5% strain with the same strain measure. Differences are larger at other pressures.</p><p>The NorSand results have not been matched to a published NorSand example. No model has been checked here against laboratory data.</p>
+<h3>References</h3>
+<p>Arroyo, M., and Gens, A. (2021). <em>Computational analyses of Dam I failure at the Corrego de Feijao mine in Brumadinho: Final report</em>. CIMNE, Universitat Politècnica de Catalunya.</p>
+<p>Dafalias, Y. F., and Manzari, M. T. (2004). Simple plasticity sand model accounting for fabric change effects. <em>Journal of Engineering Mechanics</em>, 130(6), 622–634. <a href="https://doi.org/10.1061/(ASCE)0733-9399(2004)130:6(622)">doi.org/10.1061/(ASCE)0733-9399(2004)130:6(622)</a></p>
+<p>Duncan, J. M., and Chang, C.-Y. (1970). Nonlinear analysis of stress and strain in soils. <em>Journal of the Soil Mechanics and Foundations Division</em>, ASCE, 96(5), 1629–1653.</p>
+<p>Jefferies, M. G. (1993). Nor-Sand: a simple critical state model for sand. <em>Géotechnique</em>, 43(1), 91–103. <a href="https://doi.org/10.1680/geot.1993.43.1.91">doi.org/10.1680/geot.1993.43.1.91</a></p>
+<p>Jefferies, M., and Been, K. (2015). <em>Soil Liquefaction: A Critical State Approach</em>, 2nd ed. CRC Press.</p>
+<p>Mánica, M. A., Arroyo, M., Gens, A., and Monforte, L. (2022). Application of a critical state model to the Merriespruit tailings dam failure. <em>Proceedings of the Institution of Civil Engineers – Geotechnical Engineering</em>, 175(2), 151–165. <a href="https://doi.org/10.1680/jgeen.21.00001">doi.org/10.1680/jgeen.21.00001</a></p>
+<p>Roscoe, K. H., and Burland, J. B. (1968). On the generalized stress–strain behaviour of ‘wet’ clay. <em>Engineering Plasticity</em>, Cambridge University Press, 535–609.</p>
+<p>Schofield, A. N., and Wroth, C. P. (1968). <em>Critical State Soil Mechanics</em>. McGraw-Hill.</p>
+<p>Yu, H. S. (1998). CASM: a unified state parameter model for clay and sand. <em>International Journal for Numerical and Analytical Methods in Geomechanics</em>, 22(8), 621–653.</p></details>
+</div></section>
+
+<section id="mohr" style="border-top:1.5px solid var(--ink)"><div class="w"><h2>Mohr circle with a strength envelope</h2><p style="margin-top:14px">Enter the stresses on a soil element, rotate a plane through it, and see how close the element is to failure.</p>
+<div class="tool"><form class="ctl" onsubmit="return false"><fieldset><legend>Stresses, kPa</legend><div class="g t3"><div><label for="sz">Vertical, <span class="m">σ<sub>z</sub></span></label><input type="number" id="sz" value="200" min="-1000" max="10000" step="5"></div><div><label for="sx">Horizontal, <span class="m">σ<sub>x</sub></span></label><input type="number" id="sx" value="80" min="-1000" max="10000" step="5"></div><div><label for="tx">Shear, <span class="m">τ</span></label><input type="number" id="tx" value="30" min="-5000" max="5000" step="5"></div></div></fieldset>
+<fieldset><legend>Strength</legend><div class="g t3"><div><label for="co">Cohesion <span class="m">c</span>, kPa</label><input type="number" id="co" value="0" min="0" max="5000" step="1"></div><div><label for="ph">Friction angle <span class="m">φ</span>, degrees</label><input type="number" id="ph" value="32" min="0" max="60" step="1"></div></div></fieldset>
+<fieldset style="margin:0"><legend>Plane</legend><label class="lab" for="th">Angle from horizontal: <output id="thv"></output></label><input type="range" id="th" min="0" max="180" value="30"></fieldset></form>
+<div class="mo"><div id="mp"></div><div><svg id="el" viewBox="0 0 260 250" style="width:100%;max-width:280px;display:block;margin:0 auto" role="img" aria-label="Stresses on the soil element and the chosen plane"></svg></div><div class="wide" style="grid-column:1/-1"><div class="msg" id="mm" role="status" style="border-color:var(--ink)"></div><div id="mr"></div></div></div></div>
+<p class="small mute" style="margin-top:22px">Compression is positive. Positive shear acts to the right on the top face of the element. Use effective stresses with effective strength parameters.</p>
+</div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/plot.js"></script>
+<script src="assets/soil-models.js"></script>
+<script src="assets/tools.js"></script>
+</body>
+</html>

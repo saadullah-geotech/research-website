@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Research | GeoMASS</title>
+<meta name="description" content="Research topics: reclaimed asphalt pavement base courses, Illinois aggregates, geotextiles, foamed glass aggregate, soils with plastic fines and bridge scour.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="research">
+<header class="top" id="top"></header>
+<main>
+<style>
+.topic{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr);gap:18px clamp(24px,5vw,72px);padding:clamp(30px,4vw,48px) 0;border-top:1.5px solid var(--ink)}.topic h2{font-size:clamp(24px,2.6vw,32px)}
+.let{width:42px;height:42px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-weight:750;font-size:20px;margin-bottom:14px;background:var(--accent);color:var(--on-accent)}
+.topic h3{font-size:17px;margin:22px 0 6px}.topic ul{margin:0;padding-left:20px}.topic li{margin:5px 0;font-size:16px;line-height:1.45}
+.topic .st{display:inline-block;margin-top:14px;padding:4px 12px;border:1.5px solid var(--ink);border-radius:20px;font-weight:600;font-size:15px}.topic .sk svg{width:100%;height:auto;display:block}.topic figure{margin:22px 0 0}.topic figure img{width:100%;display:block}.topic figcaption{font-size:16px;color:var(--mute);margin-top:6px}.fac img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block;margin-bottom:12px}.fac{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:26px}.fac p{margin-top:8px;font-size:16px}
+@media(max-width:800px){.topic,.fac{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="band"><div class="w"><h1>Research</h1><p class="lead" data-t="researchIntro"></p></div></section>
+<section style="padding-top:clamp(28px,4vw,48px)"><div class="w" id="list"></div></section>
+<section style="background:var(--tint)"><div class="w"><h2 data-t="labTitle"></h2><div class="fac" id="fac"></div></div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js"></script>
+<script src="assets/ground.js"></script>
+<script>
+{
+  const list = document.getElementById('list');
+  list.innerHTML = RESEARCH.map(r => {
+    const pubs = PUBLICATIONS.filter(p => p.topics.includes(r.key)), at = 'research.' + r.i, fund = r.funding.split('\n').filter(f => f.trim());
+    return `<article class="topic" id="${esc(r.key)}"><div><div class="let" aria-hidden="true">${r.letter}</div><h2${E(at + '.title')}>${esc(r.title)}</h2>${r.note ? `<p class="st"${E(at + '.note')}>${esc(r.note)}</p>` : ''}</div><div><div${E(at + '.text')}>${paras(r.text)}</div>
+      ${r.photo ? `<figure${E(at + '.photo')}><img src="${src(r.photo)}" alt="${esc(r.caption || r.title)}" loading="lazy">${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ''}</figure>` : ''}
+      ${!r.photo && r.spot === 'soil' ? `<figure class="sk"${E(at)}><svg viewBox="0 0 620 232" role="img" aria-label="Sketch: a loose and a dense specimen of the same soil keep different void ratios as stress increases">${SoilSketch(4, 4, 612, 224)}</svg><figcaption>The same soil prepared loose and dense keeps two different compression lines. Sketch, not test data.</figcaption></figure>` : ''}
+      ${fund.length ? `<h3>Funding</h3><ul${E(at + '.funding')}>${fund.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
+      ${pubs.length ? `<h3>Papers</h3><ul>${pubs.slice(0, 4).map(p => `<li><a href="${pubLink(p)}">${esc(p.title)}</a>, ${esc(p.venue)} (${esc(p.year)})</li>`).join('')}</ul>${pubs.length > 4 ? `<p class="small" style="margin-top:8px"><a href="publications.html#${esc(r.key)}">All ${pubs.length} papers on this topic</a></p>` : ''}` : ''}</div></article>`;
+  }).join('');
+  document.getElementById('fac').innerHTML = FACILITIES.map((f, i) => `<div${E('facilities.' + i)}>${f.photo ? `<img src="${src(f.photo)}" alt="${esc(f.name)}" loading="lazy">` : ''}<h3>${esc(f.name)}</h3><p>${esc(f.text)}</p></div>`).join('');
+  const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView();
+}
+</script>
+</body>
+</html>

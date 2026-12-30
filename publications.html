@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publications | GeoMASS</title>
+<meta name="description" content="Journal papers, conference papers and reports on reclaimed asphalt pavement, foamed glass aggregate, geotextiles and bridge scour by Dr. Saad Ullah and collaborators.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="publications">
+<header class="top" id="top"></header>
+<main>
+<style>
+.filt{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1.3fr) minmax(0,1fr);gap:16px;margin-bottom:12px}.filt label{display:block;margin-bottom:4px}
+.yr{display:grid;grid-template-columns:110px minmax(0,1fr);border-top:1.5px solid var(--ink);padding-top:16px;margin-top:26px}.yr h2{font-size:30px}.yr ul{list-style:none;margin:0;padding:0}.yr li{padding:0 0 22px}.yr li b{font-weight:650;font-size:18px;line-height:1.35;display:block;margin-bottom:3px}.yr li p{font-size:16px;line-height:1.5}
+.yr button{min-height:44px;padding:0;border:0;background:none;font-size:15px;font-weight:550;text-decoration:underline;text-underline-offset:3px;margin-right:20px}
+@media(max-width:700px){.filt,.yr{grid-template-columns:minmax(0,1fr)}.yr ul{margin-top:12px}}
+</style>
+<section class="band"><div class="w"><h1>Publications</h1><p class="lead" data-t="pubsIntro"></p></div></section>
+<section style="padding-top:36px"><div class="w">
+  <div class="filt"><div><label class="lab" for="q">Search titles and authors</label><input type="search" id="q"></div><div><label class="lab" for="tp">Topic</label><select id="tp"><option value="">All topics</option></select></div><div><label class="lab" for="ty">Type</label><select id="ty"><option value="">All types</option><option value="journal">Journal papers</option><option value="conference">Conference papers</option><option value="report">Reports</option></select></div></div>
+  <p class="small mute" id="n" aria-live="polite"></p><div id="out"></div>
+</div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js"></script>
+<script>
+{
+  const $ = i => document.getElementById(i), hl = s => esc(s).replace(/Ullah, S\./g, '<strong>Ullah, S.</strong>');
+  $('tp').innerHTML += RESEARCH.map(r => `<option value="${r.key}">${esc(r.title)}</option>`).join('');
+  const bib = p => {
+    const kind = { journal: 'article', conference: 'inproceedings', report: 'techreport' }[p.type], m = p.details.match(/^(\d+)(?:\((\d+)\))?, (.+)$/);
+    const where = { journal: 'journal', conference: 'booktitle', report: 'institution' }[p.type];
+    const pages = p.type === 'conference' ? p.details : m && m[3];
+    const rows = [['author', p.authors.replace(/\.,\s(?=[A-Z][a-z])/g, '. and ')], ['title', '{' + p.title + '}'], [where, p.venue], ['year', p.year], m && ['volume', m[1]], m && m[2] && ['number', m[2]], pages && ['pages', pages.replace('–', '--')], p.type === 'report' && ['number', p.details], p.doi && ['doi', p.doi]];
+    return `@${kind}{${p.authors.split(',')[0].toLowerCase()}${p.year}${p.title.split(/[\s-]/)[0].toLowerCase()},\n` + rows.filter(Boolean).map(([k, v]) => `  ${k} = {${v}}`).join(',\n') + '\n}';
+  };
+  const draw = () => {
+    const q = $('q').value.trim().toLowerCase(), hit = PUBLICATIONS.filter(p => (!$('tp').value || p.topics.includes($('tp').value)) && (!$('ty').value || p.type === $('ty').value) && (!q || (p.title + p.authors + p.venue + p.year).toLowerCase().includes(q)));
+    $('n').textContent = hit.length ? `${hit.length} of ${PUBLICATIONS.length} publications` : 'No publications match. Clear the search or choose another topic.';
+    $('out').innerHTML = [...new Set(hit.map(p => p.year))].sort((a, b) => b - a).map(y => `<div class="yr"><h2>${y}</h2><ul>${hit.filter(p => p.year === y).map(p => `<li${E('publications.' + PUBLICATIONS.indexOf(p))}><b><a href="${pubLink(p)}">${esc(p.title)}</a></b><p>${hl(p.authors)}<br><em>${esc(p.venue)}</em>, ${esc(p.details)}</p><button data-c="${PUBLICATIONS.indexOf(p)}">Copy citation</button><button data-b="${PUBLICATIONS.indexOf(p)}">Copy BibTeX</button></li>`).join('')}</ul></div>`).join('');
+  };
+  $('out').addEventListener('click', async e => {
+    const b = e.target.closest('button'); if (!b) return;
+    const was = b.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.c ? cite(PUBLICATIONS[b.dataset.c]) : bib(PUBLICATIONS[b.dataset.b])); b.textContent = 'Copied'; } catch { b.textContent = 'Copying is blocked in this browser'; }
+    setTimeout(() => b.textContent = was, 1600);
+  });
+  for (const i of ['q', 'tp', 'ty']) $(i).addEventListener('input', draw);
+  const fromHash = () => { const k = location.hash.slice(1); if (RESEARCH.some(r => r.key === k)) $('tp').value = k; draw(); };
+  addEventListener('hashchange', fromHash); fromHash();
+}
+</script>
+</body>
+</html>

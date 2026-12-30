@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Site editor</title>
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/editor.css">
+</head>
+<body>
+<header>
+  <b id="who"></b>
+  <div class="grp"><button id="undo" title="Undo (Ctrl+Z)">Undo</button><button id="redo">Redo</button></div>
+  <div class="grp" role="group" aria-label="Preview size"><button id="wide" aria-pressed="true">Desktop</button><button id="phone" aria-pressed="false">Phone</button></div>
+  <span id="state" role="status"></span>
+  <button id="acct">Connect to GitHub</button><button id="hist">Earlier versions</button><button id="pub" class="go">Publish</button>
+</header>
+<div id="note" role="status" hidden></div>
+<main>
+  <div id="panel"></div>
+  <div id="stage"><p id="hint">Click any text or photo in the page to edit it. Use the page's own menu to move between pages.</p><div id="frames"></div></div>
+</main>
+<dialog id="dlg"></dialog>
+<noscript>The editor needs JavaScript.</noscript>
+<script src="content.js"></script>
+<script src="assets/editor.js"></script>
+</body>
+</html>
