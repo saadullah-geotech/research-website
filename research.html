@@ -31,12 +31,11 @@
 {
   const list = document.getElementById('list');
   list.innerHTML = RESEARCH.map(r => {
-    const pubs = PUBLICATIONS.filter(p => p.topics.includes(r.key)), at = 'research.' + r.i, fund = r.funding.split('\n').filter(f => f.trim());
+    const at = 'research.' + r.i, fund = r.funding.split('\n').filter(f => f.trim());
     return `<article class="topic" id="${esc(r.key)}"><div><div class="let" aria-hidden="true">${r.letter}</div><h2${E(at + '.title')}>${esc(r.title)}</h2>${r.note ? `<p class="st"${E(at + '.note')}>${esc(r.note)}</p>` : ''}</div><div><div${E(at + '.text')}>${paras(r.text)}</div>
       ${r.photo ? `<figure${E(at + '.photo')}><img src="${src(r.photo)}" alt="${esc(r.caption || r.title)}" loading="lazy">${r.caption ? `<figcaption>${esc(r.caption)}</figcaption>` : ''}</figure>` : ''}
       ${!r.photo && r.spot === 'soil' ? `<figure class="sk"${E(at)}><svg viewBox="0 0 620 232" role="img" aria-label="Sketch: a loose and a dense specimen of the same soil keep different void ratios as stress increases">${SoilSketch(4, 4, 612, 224)}</svg><figcaption>The same soil prepared loose and dense keeps two different compression lines. Sketch, not test data.</figcaption></figure>` : ''}
-      ${fund.length ? `<h3>Funding</h3><ul${E(at + '.funding')}>${fund.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}
-      ${pubs.length ? `<h3>Papers</h3><ul>${pubs.slice(0, 4).map(p => `<li><a href="${pubLink(p)}">${esc(p.title)}</a>, ${esc(p.venue)} (${esc(p.year)})</li>`).join('')}</ul>${pubs.length > 4 ? `<p class="small" style="margin-top:8px"><a href="publications.html#${esc(r.key)}">All ${pubs.length} papers on this topic</a></p>` : ''}` : ''}</div></article>`;
+      ${fund.length ? `<h3>Funding</h3><ul${E(at + '.funding')}>${fund.map(f => `<li>${esc(f)}</li>`).join('')}</ul>` : ''}</div></article>`;
   }).join('');
   document.getElementById('fac').innerHTML = FACILITIES.map((f, i) => `<div${E('facilities.' + i)}>${f.photo ? `<img src="${src(f.photo)}" alt="${esc(f.name)}" loading="lazy">` : ''}<h3>${esc(f.name)}</h3><p>${esc(f.text)}</p></div>`).join('');
   const t = location.hash && document.getElementById(location.hash.slice(1)); if (t) t.scrollIntoView();
