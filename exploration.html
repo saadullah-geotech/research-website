@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soil exploration: boring logs, maps, cross sections and CPT analysis | GeoMASS</title>
+<meta name="description" content="Keep boring logs and CPT soundings of a site in the browser. Read gINT, AGS, DIGGS, Excel, CSV, GEF and LAS files, and make maps, boring logs, cross sections, 3D ground models, soil properties and liquefaction checks.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lab.css?v=2">
+<link rel="stylesheet" href="assets/geo.css">
+<link rel="stylesheet" href="assets/explore.css">
+<link rel="stylesheet" href="assets/notice.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="exploration">
+<header class="top" id="top"></header>
+<main>
+<section class="band"><div class="w"><h1>Soil exploration</h1><p class="lead">Put the borings and CPTs of a site in one place. Add the files you have, or type them in, and get maps, boring logs, cross sections and soil properties.</p><div class="jump"><a class="btn" href="lab.html">Lab data tools</a><a class="btn" href="concepts.html">Soil mechanics</a><a class="btn" href="exploration.html" aria-current="page">Soil exploration</a><a class="btn" href="slope.html">Slope stability</a><a class="btn" href="seepage.html">Seepage modeling</a><a class="btn" href="foundation.html">Foundation engineering</a><a class="btn" href="tools.html">Soil models and Mohr circle</a></div></div></section>
+<div class="disclw"><div class="w"><p class="discl" role="note"><b>For academic and learning purposes only</b>These results must not be used, in any form, for design, construction, safety decisions or any other practical purpose.</p></div></div>
+<section id="work" style="padding-bottom:40px"><div class="w">
+ <div id="intro"><p><b>Drop your files here, or press “Add files”.</b> The page reads gINT projects (.gpj), AGS, DIGGS, Excel, CSV and text files, GEF, LAS, Access databases, and PDF or scanned logs.</p><p class="small mute">Your data stays in this browser. Only the map background and the elevation button ask an outside service, and they see the place you look at. The project below is a made-up example, and it closes when you add your own files.</p></div>
+ <div class="wbar"><div class="grp"><label class="btn solid file">Add files<input type="file" id="files" multiple accept=".gpj,.mdb,.accdb,.ags,.xml,.diggs,.xlsx,.xls,.xlsm,.csv,.txt,.tsv,.dat,.asc,.cpt,.cor,.cpd,.gef,.las,.json,.geojson,.kml,.zip,.pdf,.png,.jpg,.jpeg,.webp,.bmp,.gif"></label><button type="button" data-do="paste">Paste a table</button><button type="button" data-do="blank">New project</button><button type="button" data-do="ex">Example</button></div>
+  <div class="grp"><button type="button" id="undo">Undo</button><button type="button" id="redo">Redo</button><button type="button" data-do="dl:json">Save to a file</button></div>
+  <div class="seg" role="radiogroup" aria-label="Units"><label><input type="radio" name="us" value="1"><span>US units</span></label><label><input type="radio" name="us" value="0"><span>SI units</span></label></div></div>
+ <div id="pbox" hidden><label class="lab" for="ptext" style="font-weight:600">Copy a table from Excel, with its column names, and paste it here</label><textarea id="ptext" rows="7"></textarea><div class="row" style="margin-top:8px"><button type="button" class="btn solid" data-do="ptake">Read the table</button></div></div>
+ <p class="small" id="tipm" role="status" style="margin:0 0 8px;min-height:1.4em"></p>
+ <div id="imp" hidden></div>
+ <div class="strip" id="strip" aria-live="polite" style="border-bottom:1.5px solid var(--ink)"></div>
+ <div class="tabs" id="tabs" role="tablist" aria-label="Views of the project"></div>
+ <p class="discl s" role="note"><b>For academic and learning purposes only</b>These results must not be used, in any form, for design, construction, safety decisions or any other practical purpose.</p>
+ <div id="view"></div>
+</div></section>
+<section class="alt" style="background:var(--tint)"><div class="w"><h2>How site exploration works</h2><div class="learn" style="margin-top:18px">
+<div><h3>From holes to a picture of the ground</h3><ul><li>A boring shows the soil at one point only. Everything between two borings is an estimate.</li><li>Matching a layer from hole to hole uses its soil type, its elevation and how the ground was formed. A river can cut a layer out in a few feet.</li><li>More borings help most where the ground changes, not where it is uniform.</li></ul></div>
+<div><h3>The standard penetration test</h3><ul><li>A 140 lb hammer falls 30 in and drives a sampler 18 in. N is the count of blows for the last 12 in.</li><li>Hammers lose energy. N₆₀ changes the count to what a 60% hammer would give, so that borings can be compared.</li><li>In sand, N also grows with depth. (N₁)₆₀ removes that effect.</li></ul></div>
+<div><h3>The cone penetration test</h3><ul><li>The cone is pushed at 20 mm per second and reads the soil every inch or less. It brings no sample up.</li><li>Sand gives a high resistance and little friction. Clay gives a low resistance, more friction, and water pressure that rises.</li><li>The chart sorts soil by how it behaves. A boring next to the cone confirms the soil type.</li></ul></div>
+<div><h3>Choosing design values</h3><ul><li>Look at all results of one soil unit together, and at how much they scatter.</li><li>Ask why a result is different before leaving it out.</li><li>Estimates from N or the cone are averages of many sites. Lab tests on your own soil are better.</li></ul></div></div></div></section>
+<section><div class="w"><h2>Checked against known answers</h2><p class="lead2">Press the button to run these here, in your browser.</p><div class="row" style="margin:14px 0"><button type="button" class="btn solid" id="runchk">Run the checks</button></div><div id="chk"></div></div></section>
+<section style="padding-top:0"><div class="w src"><h2>What the program does, and what it leaves out</h2><p>The project is saved in this browser only. Use “Save to a file” to keep a copy or to move it to another computer. Clearing the browser data deletes it. The map background comes from the USGS or OpenStreetMap. Choose “None” under Background if the place must stay private.</p>
+<p>The layers between borings, the surfaces and the volumes are estimates. The matching of layers is a first draft: check it, and change the units where you know better.</p>
+<p>Left out: shared databases with user accounts, gINT report templates, rock joint surveys, seismic tests, and reading the words in scanned pictures. Strength loss of soft clay in an earthquake needs its own check.</p>
+<p><b>For academic and learning purposes only.</b> Do not use this program, its results or its reports, in any form, for design, construction, safety decisions or any other practical purpose. Practical work needs a licensed engineer, site and laboratory tests, and programs approved for it.</p>
+<h3>Sources</h3><ul><li>Soil names: ASTM D2487 and D2488.</li><li>Cone: Robertson (1990, 2009), and Robertson and Cabal, Guide to Cone Penetration Testing. Water pressure: Teh and Houlsby (1991).</li><li>N values: Skempton (1986), Youd and others (2001), Kulhawy and Mayne (1990). Undrained strength of clay from N is 6 kPa (125 lb/ft²) for each blow, and can be wrong by a factor of two.</li><li>Liquefaction: Boulanger and Idriss (2014), Idriss and Boulanger (2008), Iwasaki and others (1978).</li><li>Number and depth of borings: AASHTO LRFD Bridge Design Specifications, Table 10.4.2-1.</li><li>File formats: <a href="https://www.ags.org.uk/data-format/">AGS</a>, <a href="https://diggsml.org">DIGGS</a>. Maps and elevations: <a href="https://www.usgs.gov/programs/national-geospatial-program/national-map">USGS, The National Map</a>.</li><li>Software used: Leaflet, Proj4js, mdb-reader and PDF.js.</li></ul></div></section>
+</main>
+<div id="pr"></div>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js?v=5"></script>
+<script src="assets/notice.js"></script>
+<script src="assets/plot.js?v=2"></script>
+<script src="assets/map.js"></script>
+<script src="assets/crs.js"></script>
+<script src="assets/delaunator.js"></script>
+<script src="assets/seep-calc.js"></script>
+<script src="assets/geo-ui.js"></script>
+<script src="assets/explore-calc.js"></script>
+<script src="assets/explore-data.js"></script>
+<script src="assets/explore-draw.js"></script>
+<script src="assets/explore.js"></script>
+</body>
+</html>

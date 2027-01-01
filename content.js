@@ -381,43 +381,85 @@ window.CONTENT = {
     "name": "Saad Ullah, Ph.D., P.E.",
     "role": "Assistant Professor, Department of Civil Engineering",
     "photo": "",
-    "bio": "Dr. Ullah works on the mechanical behavior of soils and recycled aggregates, with projects on reclaimed asphalt base courses, foamed glass aggregate, bridge scour and critical state soil mechanics.\n\nBefore joining SIUE in 2022 he was a geotechnical engineer at Tetra Tech in Orlando, Florida, where he managed quality for its geotechnical and geosynthetics laboratory. He teaches courses from Statics to graduate electives in foundation engineering, pavement design and geosynthetics, and developed SIUE's Geotechnical Instrumentation course. He received the Department of Civil Engineering's Best Teacher Award in 2025.\n\nHe is a member and communications coordinator of TRB Committee AKG30, Geo-Environmental and Climatic Impacts on Geomaterials, and faculty advisor to SIUE's Geo-Institute student chapter."
+    "bio": "Dr. Ullah studies how soils, aggregates and recycled materials deform, fail and erode, and turns the test results into design methods. His expertise is in advanced laboratory testing of soils and aggregates, critical state soil mechanics, pavement base courses, geosynthetics, and geotechnical instrumentation and field monitoring.\n\nHis current research covers blends of reclaimed asphalt pavement (RAP) and virgin aggregate as base course, including binder aging and loading frequency; compression and critical state behavior of transitional soils; calibration of soil models such as CASM and Modified Cam Clay; long-term performance of Illinois aggregates; foamed glass aggregate; critical shear stress of cohesive soils for bridge scour; and sustainable alternatives to conventional geosynthetics.\n\nAt SIUE he teaches Statics, the Geotechnical Engineering Lab, Foundation Engineering, Pavement Design and Designing with Geosynthetics. He developed the Geotechnical Instrumentation course, in which students calibrate sensors and program data acquisition systems, and is preparing Geological and Geotechnical Exploration for Spring 2027. He is also developing the online geotechnical tools on this website for teaching. He received the Department of Civil Engineering's Best Teacher Award in 2025."
   },
   "people": [
     {
-      "name": "Bishal Chand",
+      "name": "Swathi Bobbala",
+      "group": "current",
+      "role": "M.S. student, Geotechnical Engineering",
+      "topic": "Stress path testing of soils",
+      "photo": "",
+      "url": ""
+    },
+    {
+      "name": "Ratan Chhetri",
+      "group": "current",
+      "role": "M.S. student, Geotechnical Engineering",
+      "topic": "Method for studying the morphology of soil particles",
+      "photo": "",
+      "url": ""
+    },
+    {
+      "name": "Jenisha Dumaru",
       "group": "alumni",
-      "role": "M.S. graduate",
-      "topic": "Critical shear stress of cohesive soils for bridge scour",
+      "role": "M.S. in Geotechnical Engineering, 2026",
+      "topic": "Calibration of soil models: CASM and Modified Cam Clay",
+      "photo": "",
+      "url": ""
+    },
+    {
+      "name": "Joy Lartey",
+      "group": "alumni",
+      "role": "M.S. in Geotechnical Engineering, 2026",
+      "topic": "Effect of loading frequency on the performance of RAP–virgin aggregate blends",
+      "photo": "",
+      "url": ""
+    },
+    {
+      "name": "Kritika Ranamagar",
+      "group": "alumni",
+      "role": "M.S. in Geotechnical Engineering, 2026",
+      "topic": "Sodium alginate biopolymer with fibers as an alternative to geosynthetics for soil stabilization, with Dr. Debanjana Ghosh",
       "photo": "",
       "url": ""
     },
     {
       "name": "Adnan Sadiq",
-      "group": "coauthor",
-      "role": "",
+      "group": "alumni",
+      "role": "M.S. in Geotechnical Engineering, 2024",
       "topic": "Asphalt binder aging and RAP base course",
       "photo": "",
       "url": ""
     },
     {
       "name": "Asad Mehmood",
-      "group": "coauthor",
-      "role": "",
+      "group": "alumni",
+      "role": "M.S. in Geotechnical Engineering, 2024",
       "topic": "Load duration effects in RAP blends",
       "photo": "",
       "url": ""
     },
     {
       "name": "Suraj Bhandari",
-      "group": "coauthor",
-      "role": "",
+      "group": "alumni",
+      "role": "M.S. in Geotechnical Engineering, 2024",
       "topic": "Compaction of foamed glass aggregate",
       "photo": "",
       "url": ""
     }
   ],
   "events": [],
+  "outreach": [
+    {
+      "title": "Summer camp for high school students: soil columns",
+      "date": "Summer 2026",
+      "text": "Dr. Ullah led a hands-on activity in which teams of high school students built columns from layers of soil and filter paper. The teams competed to make the tallest and the strongest column.\n\nThe paper layers help hold the soil together, the same idea behind roads and walls reinforced with geosynthetics.",
+      "photo": "",
+      "caption": "",
+      "art": "columns"
+    }
+  ],
   "news": [
     {
       "date": "October 2026",

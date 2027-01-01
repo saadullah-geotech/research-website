@@ -1,4 +1,5 @@
-/* Small line-chart helper: axes, grid, log x, hover readout. No libraries. */
+/* Small line-chart helper: axes, grid, log x, hover readout. No libraries.
+   Options for the lab tools: flipx (large values on the left), flipy (depth downwards), half (upper half of a Mohr circle), fine (every line of a log grid), bands. */
 /* Marker shapes, so that models can be told apart without colour. */
 window.markPath = (shape, x, y, r) => {
   const poly = (n, a0, k = 1) => 'M' + Array.from({ length: n }, (_, i) => { const a = a0 + i * 2 * Math.PI / n; return (x + r * k * Math.cos(a)).toFixed(1) + ' ' + (y + r * k * Math.sin(a)).toFixed(1); }).join('L') + 'Z';
@@ -23,26 +24,28 @@ window.Plot = function (box, title) {
   function draw() {
     if (!o) return;
     const W = Math.max(220, svg.clientWidth), H = o.height || Math.round(Math.min(330, Math.max(230, W * .66)));
-    const L = Math.max(Math.abs(o.y[0]), Math.abs(o.y[1])) >= 1000 ? 66 : 54, R = 14, T = 10, B = 44;
+    const L = o.left || (Math.max(Math.abs(o.y[0]), Math.abs(o.y[1])) >= 1000 ? 66 : 54), R = 14, T = 10, B = 44;
     let [x0, x1] = o.x, [y0, y1] = o.y;
     if (o.equal) {                                          // same scale on both axes, y centred on zero
       let span = (x1 - x0) * (H - T - B) / (W - L - R);
       if (span < o.equal) { const k = o.equal / span, c = (x0 + x1) / 2, h = (x1 - x0) / 2 * k; x0 = c - h; x1 = c + h; span = o.equal; }
-      y0 = -span / 2; y1 = span / 2;
+      if (o.half) { y0 = 0; y1 = span; } else { y0 = -span / 2; y1 = span / 2; }
     }
-    const X = o.logx ? v => L + (Math.log(v) - Math.log(x0)) / (Math.log(x1) - Math.log(x0)) * (W - L - R) : v => L + (v - x0) / (x1 - x0) * (W - L - R);
-    const Y = v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
+    const X_ = o.logx ? v => L + (Math.log(v) - Math.log(x0)) / (Math.log(x1) - Math.log(x0)) * (W - L - R) : v => L + (v - x0) / (x1 - x0) * (W - L - R);
+    const X = o.flipx ? v => L + W - R - X_(v) : X_, Y = o.flipy ? v => T + (v - y0) / (y1 - y0) * (H - T - B) : v => H - B - (v - y0) / (y1 - y0) * (H - T - B);
     g = { X, Y, W, H, L, R, T, B };
     let s = '', yt = nice(y0, y1, Math.max(3, H / 62)), xt;
     if (o.logx) {
       const all = []; for (let d = 10 ** Math.floor(Math.log10(x0)); d <= x1; d *= 10) for (const k of [1, 2, 5]) if (d * k >= x0 * .999 && d * k <= x1 * 1.001) all.push(d * k);
-      const few = all.length > W / 58 ? all.filter(v => /^1/.test(String(+v.toPrecision(1)).replace(/^0\.0*/, ''))) : all;
+      const few = o.fine || all.length > W / 58 ? all.filter(v => /^1/.test(String(+v.toPrecision(1)).replace(/^0\.0*/, ''))) : all;
       xt = { t: few.length > 1 ? few : all, s: 1 };
     } else xt = nice(x0, x1, Math.max(3, W / 85));
+    for (const b of o.bands || []) { const a = X(Math.max(x0, Math.min(x1, b.x0))), c = X(Math.max(x0, Math.min(x1, b.x1))), l = Math.min(a, c), w = Math.abs(a - c); s += `<rect x="${l}" y="${T}" width="${w}" height="${H - T - B}" fill="${b.fill}"/>`; if (w > b.label.length * 7.2) s += `<text x="${l + w / 2}" y="${T + 14}" text-anchor="middle">${b.label}</text>`; }
+    if (o.fine && o.logx) for (let d = 10 ** Math.floor(Math.log10(x0)); d <= x1; d *= 10) for (let k = 2; k < 10; k++) if (d * k > x0 && d * k < x1) s += `<line x1="${X(d * k)}" x2="${X(d * k)}" y1="${T}" y2="${H - B}" stroke="#e2e4e3" stroke-width=".7"/>`;
     for (const v of yt.t) s += `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" stroke="${v === 0 ? '#85898a' : '#e6e8e7'}"/><text x="${L - 8}" y="${Y(v) + 4.5}" text-anchor="end">${tickText(v, yt.s)}</text>`;
-    for (const v of xt.t) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="#e6e8e7"/><text x="${X(v) > W - R - 6 && v >= 1000 ? W - 2 : X(v)}" y="${H - B + 18}" text-anchor="${X(v) > W - R - 6 && v >= 1000 ? 'end' : 'middle'}">${o.logx ? (+v.toPrecision(2)).toLocaleString('en-US') : tickText(v, xt.s)}</text>`;
+    for (const v of xt.t) s += `<line x1="${X(v)}" x2="${X(v)}" y1="${T}" y2="${H - B}" stroke="#e6e8e7"/><text x="${X(v) > W - R - 6 && (v >= 1000 || v < .01) ? W - 2 : X(v)}" y="${H - B + 18}" text-anchor="${X(v) > W - R - 6 && (v >= 1000 || v < .01) ? 'end' : 'middle'}">${o.logx ? (+v.toPrecision(2)).toLocaleString('en-US', { maximumFractionDigits: 6 }) : tickText(v, xt.s)}</text>`;
     s += `<line x1="${L}" x2="${L}" y1="${T}" y2="${H - B}" stroke="#85898a"/>`;
-    if (y0 >= 0) s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#85898a"/>`;
+    if (y0 >= 0 || o.flipy) s += `<line x1="${L}" x2="${W - R}" y1="${H - B}" y2="${H - B}" stroke="#85898a"/>`;
     s += `<text class="lab" x="${(L + W - R) / 2}" y="${H - 5}" text-anchor="middle">${o.xlabel}</text><text class="lab" transform="translate(13 ${(T + H - B) / 2}) rotate(-90)" text-anchor="middle">${o.ylabel}</text>`;
     const id = 'c' + Math.random().toString(36).slice(2, 8);
     s += `<clipPath id="${id}"><rect x="${L}" y="${T - 4}" width="${W - L - R + 4}" height="${H - T - B + 8}"/></clipPath><g clip-path="url(#${id})">`;

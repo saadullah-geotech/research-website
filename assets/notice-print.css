@@ -1,0 +1,2 @@
+/* the notice at the foot of every printed page, where the browser supports it */
+@page{margin:14mm 13mm 17mm;@bottom-center{content:"For academic and learning purposes only. Not for design, construction, safety decisions or any other practical purpose.";font:600 9pt Arial,Helvetica,sans-serif;color:#17150f}}

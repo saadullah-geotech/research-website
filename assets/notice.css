@@ -1,0 +1,2 @@
+.discl{border:1.5px solid var(--mark,#c0142c);border-left-width:6px;background:#fff;color:var(--ink,#17150f);padding:11px 16px;margin:0;font-size:16px;line-height:1.45;max-width:none}.discl b{display:block;font-size:17px}.disclw{padding:22px 0 0}.disclw+section{padding-top:26px}.discl.s{font-size:14.5px;padding:8px 13px;margin:14px 0 16px}.bld .discl.s{display:none}
+@media print{.discl,.disclw{display:block!important;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}.disclw{padding:0 0 10px}}

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Soil mechanics, interactive: effective stress, consolidation, seepage, shear strength, earth pressure | GeoMASS</title>
+<meta name="description" content="Interactive soil mechanics explanations for students: phase diagram, grading, plasticity, compaction, effective stress, quick condition, stress under a footing, consolidation spring analogy, Mohr circle at failure, loose and dense soil in shear, lateral earth pressure and landslides.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lab.css?v=2">
+<link rel="stylesheet" href="assets/notice.css">
+<link rel="stylesheet" href="assets/notice-print.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="concepts">
+<header class="top" id="top"></header>
+<main>
+<section class="band"><div class="w"><h1>Soil mechanics</h1><p class="lead">Move the sliders, watch what changes, then check that you can explain why.</p><div class="jump"><a class="btn" href="lab.html">Lab data tools</a><a class="btn" href="concepts.html" aria-current="page">Soil mechanics</a><a class="btn" href="exploration.html">Soil exploration</a><a class="btn" href="slope.html">Slope stability</a><a class="btn" href="seepage.html">Seepage modeling</a><a class="btn" href="foundation.html">Foundation engineering</a><a class="btn" href="tools.html">Soil models and Mohr circle</a></div></div></section>
+<div class="disclw"><div class="w"><p class="discl" role="note"><b>For academic and learning purposes only</b>These results must not be used, in any form, for design, construction, safety decisions or any other practical purpose.</p></div></div>
+<section class="pickw" style="padding-bottom:44px"><div class="w"><nav id="pick" aria-label="Soil mechanics"></nav></div></section>
+<section id="tool" style="padding-top:0"><div class="w">
+ <div class="head"><div><h2 id="name"></h2><p id="intro"></p><p class="small mute" id="std"></p></div>
+  <div class="seg" role="radiogroup" aria-label="Units"><label><input type="radio" name="us" value="1"><span>US units</span></label><label><input type="radio" name="us" value="0"><span>SI units</span></label></div></div>
+ <div class="lt" id="lt"><form class="data" onsubmit="return false" autocomplete="off">
+   <div class="top2"><button type="button" id="exb">Load example</button><button type="button" id="clr">Clear</button></div>
+   <p class="sheetno" id="sheetno"></p><div id="pgs" class="pgs"></div><details class="meta" id="meta"><summary>Project and sample details (optional)</summary><div class="fl" id="metaf"></div></details>
+   <div id="form"></div><p class="msg" id="fmsg" role="status" hidden style="border-color:var(--ink);margin:0 0 12px;font-size:15px"></p>
+   <p class="small mute" id="datahint" style="margin:0;line-height:1.45;max-width:none">You can type, paste cells from Excel, or upload an .xlsx or .csv file. Your data stays in this browser and is not sent anywhere.</p>
+  </form>
+  <div><p class="msg" id="ex">This is made-up example data. Press Clear to enter your own.</p><div class="msg" id="msg" role="status" hidden></div><p class="wait" id="wait"></p>
+   <div id="out" hidden><div id="dsc"><p class="discl s" role="note"><b>For academic and learning purposes only</b>These results must not be used, in any form, for design, construction, safety decisions or any other practical purpose.</p></div><p id="say" aria-live="polite"></p><div id="extra"></div><dl id="cards"></dl><div id="plots"></div><div class="key" id="key"></div>
+    <div id="slide" hidden><label class="lab" for="sl" id="sll"></label><input type="range" id="sl" min="5" max="95" step="0.5"><button type="button" class="lk" id="slr">Back to the automatic choice</button></div>
+    <div class="acts"><button type="button" id="csv">Download results</button><button type="button" id="png">Download plots</button><button type="button" id="prt">Print or save as PDF</button></div>
+    <div class="learn" id="learn"></div>
+    <details id="stepsd"><summary>Worked calculation</summary><div id="steps"></div></details><details id="rowsd"><summary>All calculated values</summary><div id="rows"></div></details>
+   </div>
+   <details open><summary>Notes and sources</summary><div id="notes"></div><p class="small mute">For learning and for checking class work only. Official test reports follow your lab manual and the current ASTM standard, and are not made with this page.</p></details>
+  </div></div>
+</div></section>
+<datalist id="sieves"></datalist>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js?v=5"></script>
+<script src="assets/notice.js"></script>
+<script src="assets/plot.js?v=2"></script>
+<script src="assets/lab-calc.js?v=2"></script>
+<script src="assets/lab-ui.js?v=2"></script>
+<script src="assets/concepts.js?v=2"></script>
+</body>
+</html>

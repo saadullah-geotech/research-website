@@ -136,9 +136,9 @@
     return out.join('\n');
   };
   const copy = async (b, text) => { const was = b.textContent; try { await navigator.clipboard.writeText(text); b.textContent = 'Copied'; } catch { b.textContent = 'Copying is blocked in this browser'; } setTimeout(() => b.textContent = was, 1600); };
-  $('cp').onclick = e => R.length && copy(e.target, sheet('\t'));
+  $('cp').onclick = e => R.length && copy(e.target, sheet('\t') + '\n\n' + NOTICE.text);
   $('ln').onclick = e => copy(e.target, location.href.split('#')[0] + '#triaxial');
-  $('dl').onclick = () => { if (!R.length) return; const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob(['\ufeff' + sheet(',')], { type: 'text/csv' })); a.download = 'triaxial-simulation.csv'; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000); };
+  $('dl').onclick = () => { if (!R.length) return; NOTICE.save('triaxial-simulation.csv', '\ufeff' + sheet(','), 'text/csv'); };
   if (framed) $('dl').style.display = $('ln').style.display = 'none';
   const load = (p, show) => { for (const x of ITEMS) $(x.id).value = p[x.id]; if (show) KEYS.forEach(k => { $('x-' + k).checked = show.includes(k); }); };
   $('preset').onchange = e => { const p = PRESETS[e.target.value]; if (!p) return; load(p, p.show); $('at').value = 1000; $('mnote').textContent = ''; solve(); };

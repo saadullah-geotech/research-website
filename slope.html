@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Slope stability: slope modeler, method of slices, rain, wildfire, geosynthetics | GeoMASS</title>
+<meta name="description" content="Model any slope in the browser: layers, water, rain storms, wildfire, earthquakes, soil nails and geogrids. Compares Ordinary, Bishop, Janbu, Corps of Engineers, Lowe-Karafiath, Spencer, Morgenstern-Price and Sarma, slice by slice.">
+<link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/lab.css?v=2">
+<link rel="stylesheet" href="assets/geo.css">
+<link rel="stylesheet" href="assets/notice.css">
+<link rel="stylesheet" href="assets/notice-print.css">
+<script src="content.js"></script>
+<script src="assets/theme.js"></script>
+</head>
+<body data-page="slope">
+<header class="top" id="top"></header>
+<main>
+<section class="band"><div class="w"><h1>Slope stability</h1><p class="lead">Draw a slope, set the soils, the water and the weather, and find out if it stands. Then see why, slice by slice.</p><div class="jump"><a class="btn" href="lab.html">Lab data tools</a><a class="btn" href="concepts.html">Soil mechanics</a><a class="btn" href="exploration.html">Soil exploration</a><a class="btn" href="slope.html" aria-current="page">Slope stability</a><a class="btn" href="seepage.html">Seepage modeling</a><a class="btn" href="foundation.html">Foundation engineering</a><a class="btn" href="tools.html">Soil models and Mohr circle</a></div></div></section>
+<div class="disclw"><div class="w"><p class="discl" role="note"><b>For academic and learning purposes only</b>These results must not be used, in any form, for design, construction, safety decisions or any other practical purpose.</p></div></div>
+<section id="work" style="padding-bottom:40px"><div class="w">
+ <div class="wbar"><label class="sl">Start from<select id="preset"></select></label><label class="sl">Edit<select id="obj"></select></label>
+  <div class="grp"><button type="button" id="addp">Add point</button><button type="button" id="delp">Delete point</button></div><div class="grp"><button type="button" id="undo">Undo</button><button type="button" id="redo">Redo</button></div><div class="grp"><button type="button" id="zi" aria-label="Zoom in">+</button><button type="button" id="zo" aria-label="Zoom out">−</button><button type="button" id="zf">Fit</button></div>
+  <div class="seg" role="radiogroup" aria-label="Units"><label><input type="radio" name="us" value="1"><span>US units</span></label><label><input type="radio" name="us" value="0"><span>SI units</span></label></div></div>
+ <p class="small" id="tipm" role="status" style="margin:0 0 8px;color:#c0142c"></p>
+ <div class="strip" id="strip" aria-live="polite"></div>
+ <div class="cvw"><canvas id="cv" role="img" aria-label="Drawing of the section. Points can be moved with the mouse or the arrow keys. Exact coordinates are in the Geometry panel."></canvas><div class="cvt" id="tip"></div></div>
+ <div class="time" id="time" hidden><button type="button" id="tp">Play</button><input type="range" id="ts" min="0" max="10" step="1" value="0" aria-label="Time"><output id="to"></output></div>
+ <div class="cvo" id="opts"></div>
+ <div class="two"><form class="data" id="form" onsubmit="return false" autocomplete="off"><div class="tabs" id="ptabs" role="tablist"></div><div id="panel"></div>
+   <div class="adds" style="margin:14px 0 0;border-top:1.5px solid #a9adab;padding-top:14px"><button type="button" id="sv">Save to a file</button><label class="btn" style="font-size:15px;min-height:40px;padding:8px 14px">Open a file<input type="file" id="op" accept=".json" style="position:absolute;width:1px;height:1px;opacity:0"></label><button type="button" id="pic">Download the drawing</button></div></form>
+  <div><div class="tabs" id="rtabs" role="tablist"></div><p class="discl s" role="note"><b>For academic and learning purposes only</b>These results must not be used, in any form, for design, construction, safety decisions or any other practical purpose.</p><div id="result"></div></div></div>
+</div></section>
+<section class="alt" style="background:var(--tint)"><div class="w"><h2>What makes a slope stand or slide</h2><p class="lead2">Each idea opens a slope in the modeler above.</p><div class="less" id="lessons"></div></div></section>
+<section><div class="w"><h2>Checked against published problems</h2><p class="lead2">These are standard test problems that commercial slope stability programs also use. Press the button to solve them here, in your browser.</p><div class="row" style="margin:14px 0"><button type="button" class="btn solid" id="runchk">Run the checks</button></div><div id="chk"></div><p class="small mute">Published values: Rocscience Slide2 and RS2 verification manuals, Seequent GeoStudio verification manual, and Fredlund and Krahn (1977) as listed there. The difference is between this page and the published value.</p></div></section>
+<section style="padding-top:0"><div class="w src"><h2>What the program does, and what it leaves out</h2><p>The section is two-dimensional and one unit thick. Slides are treated as rigid masses in balance at the moment of failure, so the page does not predict movement. The search covers circles, or surfaces of any shape if you choose that. Rain is followed with the Richards equation on a triangular mesh.</p><p>To enter your own section, press Build a section. The ground, the soil lines and the water table can be clicked on the drawing, typed as x and y, or pasted from a spreadsheet. Then click each area to choose its soil. Later, click any layer on the drawing to change its soil.</p><p>A section can also come from a drawing: a PDF, a DXF file from CAD, an SVG, a picture or a list of coordinates. The drawing is read in your browser and is not sent anywhere. Lines can be read wrongly, mostly in scans and photos, so compare the result with the drawing before you use it. Soil values are typical for the kind of soil unless the drawing gives them.</p>
+<p><b>For academic and learning purposes only.</b> Do not use this program, its results or its reports, in any form, for design, construction, safety decisions or any other practical purpose. Practical work needs a licensed engineer, site and laboratory tests, and programs approved for it.</p>
+<h3>Sources</h3><ul><li>Geogrid strengths and reduction factors: product lists of the <a href="https://connect.ncdot.gov/resources/Materials/MaterialsResources/Geogrid%20Products%20-%20Miragrid%205XT.pdf">North Carolina</a> and <a href="https://appstest.wsdot.wa.gov/biz/mats/QPL/AppendixD.pdf">Washington State</a> departments of transportation, 2012 to 2017. The two woven geotextiles are typical values inside the <a href="https://www.fhwa.dot.gov/publications/research/infrastructure/bridge/14094/007.cfm">FHWA ranges</a>. Check the current data sheet of any product.</li><li>Root strength after fire: <a href="https://pubs.usgs.gov/publication/70276413">U.S. Geological Survey, western Oregon</a>. About half was lost, with the lowest values near 4 years, 70% back near 10 years and 90% near 22 years. The curve between these points is drawn by hand.</li><li>Heavier storms in a warmer climate, about 7% for 1 °C: <a href="https://www.ipcc.ch/report/ar6/wg1/downloads/faqs/IPCC_AR6_WGI_FAQ_Chapter_11.pdf">IPCC Sixth Assessment Report</a>.</li><li>Soil water curves: average values by soil texture from <a href="https://vom.readthedocs.io/en/latest/soildata.html">Carsel and Parrish (1988)</a>.</li><li>Root cohesion, bond strength and typical soil strengths are common textbook ranges. Replace them with your own data.</li></ul></div></section>
+</main>
+<footer class="foot" id="foot"></footer>
+<script src="assets/site.js?v=5"></script>
+<script src="assets/notice.js"></script>
+<script src="assets/plot.js?v=2"></script>
+<script src="assets/delaunator.js"></script>
+<script src="assets/seep-calc.js"></script>
+<script src="assets/slope-calc.js"></script>
+<script src="assets/geo-ui.js"></script>
+<script src="assets/section-calc.js"></script>
+<script src="assets/section-in.js"></script>
+<script src="assets/section-new.js"></script>
+<script src="assets/slope.js"></script>
+</body>
+</html>

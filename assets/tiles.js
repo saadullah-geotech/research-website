@@ -1,0 +1,15 @@
+/* Home page: three small live plots that lead to the Tools page. */
+{
+  const $ = i => document.getElementById(i), BLUE = '#1f63a8', RED = '#c0142c', still = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  const clay = { M: 1, lam: .16, kap: .04, N: 3, nu: .3, n: 2, r: 2.5, flow: 'ag', m: 2.9, p0: 200, OCR: 1 }, cut = (d, k, x, y) => { const n = Math.max(1, Math.round((d.length - 1) * k)); return Array.from({ length: 121 }, (_, j) => { const q = d[Math.round(n * (j / 120) ** 1.8)]; return { x: x(q), y: y(q) }; }); };
+  const a = ['mcc', 'casm'].map(k => SoilModels.run(k, clay, { drainage: 'CU', eMax: .25, steps: 1000 })), p1 = Plot($('t1'), ''), p2 = Plot($('t2'), ''), p3 = Plot($('t3'), '');
+  const SAND = { M: 1.25, nu: .2, OCR: 1, p0: 200, nsGam: 1.067, nsLam: .033, nsN: .3, nsChi: 4, nsH0: 100, nsHy: 300, nsG: 50, nsGe: .5, nsR: 1 }, sand = e0 => SoilModels.run('nor', { ...SAND, e0 }, { drainage: 'CD', eMax: .25, steps: 1500 }), b = [sand(.8), sand(.92)];
+  const ym = Math.max(...b.map(r => r.peak.q)) * 1.12, end = r => r.data.at(-1);
+  const draw = k => {
+    p1.set({ height: 230, x: [0, 220], y: [0, 135], series: [{ pts: [{ x: 0, y: 0 }, { x: 220, y: 220 }], color: '#000', w: 1.6 }, ...a.flatMap((r, i) => [{ pts: SoilModels.surface(r.key, r.x0, clay), color: i ? RED : BLUE, w: 1.4, dash: '6 5' }, { pts: cut(r.data, k, q => q.p, q => q.q), color: i ? RED : BLUE, w: 4, name: r.name, hover: true }])], xlabel: 'p′ (kPa)', ylabel: 'q (kPa)', xshort: 'p′', yshort: 'q', xunit: ' kPa', yunit: ' kPa', alt: 'Undrained stress paths of a soft clay in two models' });
+    p2.set({ height: 230, x: [0, 25], y: [0, ym], series: b.map((r, i) => ({ pts: cut(r.data, k, q => q.ea * 100, q => q.q), color: i ? BLUE : RED, w: 4, name: i ? 'Loose sand' : 'Dense sand', hover: true })), notes: k > .95 ? [{ x: 25, y: b[0].data.at(-1).q, dx: -6, dy: -14, anchor: 'end', text: 'Dense' }, { x: 25, y: b[1].data.at(-1).q, dx: -6, dy: 24, anchor: 'end', text: 'Loose' }] : [], xlabel: 'Axial strain (%)', ylabel: 'q (kPa)', xshort: 'strain', yshort: 'q', xunit: '%', yunit: ' kPa', alt: 'Drained stress-strain curves of dense and loose sand' });
+    const c = 140, r = 30 + 38 * k, t = Math.tan(32 * Math.PI / 180); p3.set({ height: 230, x: [0, 240], y: [0, 120], series: [{ pts: [{ x: 0, y: 0 }, { x: 240, y: 240 * t }], color: '#000', w: 2 }, { pts: Array.from({ length: 61 }, (_, i) => ({ x: c - r * Math.cos(i / 60 * Math.PI), y: r * Math.sin(i / 60 * Math.PI) })), color: RED, w: 4, name: 'Mohr circle', hover: true }], notes: [{ x: 150, y: 150 * t, dx: -12, dy: -8, anchor: 'end', text: 'Strength envelope' }], xlabel: 'σ (kPa)', ylabel: 'τ (kPa)', xshort: 'σ', yshort: 'τ', xunit: ' kPa', yunit: ' kPa', alt: 'Mohr circle below a strength envelope' });
+  };
+  draw(still ? 1 : .004);
+  if (!still) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); const t0 = performance.now(), f = t => { const k = Math.min(1, (t - t0) / 1800); draw(.004 + .996 * k); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); } }, { threshold: .3 }).observe($('t1'));
+}

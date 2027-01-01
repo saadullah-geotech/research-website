@@ -7,15 +7,15 @@ window.E = path => DRAFT ? ` data-e="${path}"` : '';                            
 window.pubLink = p => p.doi ? 'https://doi.org/' + encodeURI(p.doi) : link(p.url);
 window.cite = p => `${p.authors} (${p.year}). ${p.title}. ${p.venue}, ${p.details}.${p.doi ? ' https://doi.org/' + p.doi : ''}`;
 {
-  const C = window.CONTENT, S = C.site, here = document.body.dataset.page;
+  const C = window.CONTENT, S = C.site, here = document.body.dataset.page, sub = { lab: 'Lab data tools', concepts: 'Soil mechanics', exploration: 'Soil exploration', slope: 'Slope stability', seepage: 'Seepage modeling', foundation: 'Foundation engineering' }[here], menu = sub ? 'tools' : here;
   window.SITE = S; window.TEXT = C.text; window.PI = C.pi; window.PEOPLE = C.people; window.NEWS = C.news; window.EVENTS = C.events; window.GALLERY = C.gallery;
   window.PUBLICATIONS = C.publications; window.FACILITIES = C.facilities;
   window.RESEARCH = C.research.map((r, i) => ({ ...r, i, letter: String.fromCharCode(65 + i) }));
   const pages = [['index', 'Home'], ['research', 'Research'], ['tools', 'Tools'], ['publications', 'Publications'], ['group', 'Group'], ['activities', 'Activities']];
-  document.title = here === 'index' ? `${S.groupName} | ${S.fullName}` : `${pages.find(p => p[0] === here)[1]} | ${S.groupName}`;
+  document.title = here === 'index' ? `${S.groupName} | ${S.fullName}` : `${sub || pages.find(p => p[0] === here)[1]} | ${S.groupName}`;
   const words = `<span class="nm"><b>${esc(S.groupName)}</b><small>${esc(S.fullName)}</small></span>`;
   document.getElementById('top').innerHTML = `<div class="w"><a class="brand" href="index.html"${E('site.groupName')}>${S.logo ? `<img src="${src(S.logo)}" alt="${S.logoOnly ? esc(S.groupName) : ''}">` : ''}${S.logo && S.logoOnly ? '' : words}</a>
-    <nav aria-label="Main">${pages.map(([f, t]) => `<a href="${f}.html"${f === here ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
+    <nav aria-label="Main">${pages.map(([f, t]) => `<a href="${f}.html"${f === menu ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav></div>`;
   document.getElementById('foot').innerHTML = `<div class="w"><div><h3${E('site.groupName')}>${esc(S.groupName)}</h3><p${E('site.fullName')}>${esc(S.fullName)}</p><p${E('site.address')}>${esc(S.address)}</p>${S.email ? `<p${E('site.email')}><a href="mailto:${esc(S.email)}">${esc(S.email)}</a></p>` : ''}</div><ul${E('site.links')}>${S.links.map(l => `<li><a href="${link(l.url)}">${esc(l.label)}</a></li>`).join('')}</ul></div>`;
   document.querySelectorAll('[data-t]').forEach(e => { e.textContent = TEXT[e.dataset.t]; if (DRAFT) e.dataset.e = 'text.' + e.dataset.t; });
 }

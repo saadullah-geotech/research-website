@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Activities | GeoMASS</title>
-<meta name="description" content="SIUE Geo-Institute student chapter, GeoChallenge competitions, conference presentations, projects and awards.">
+<meta name="description" content="SIUE Geo-Institute student chapter, GeoChallenge competitions, outreach to high school students, conference presentations, projects and awards.">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script src="content.js"></script>
@@ -17,11 +17,13 @@
 .gi{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:0}.troph{background:var(--ink);color:var(--on-ink);padding:clamp(24px,3vw,38px)}.troph svg{width:100%;max-width:320px;display:block;margin:0 auto 18px}.troph h3{font-size:25px}.troph p{margin-top:8px}
 .ev{display:grid;gap:14px;margin-top:22px}.ev div{border:1.5px solid var(--ink);padding:18px}
 .nw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 30px;padding:20px 0;border-top:1px solid var(--line)}.nw img{max-width:420px;width:100%;margin-top:12px;display:block}.nw p{margin-top:5px}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.gal figcaption{font-size:16px;margin-top:8px}.nw .d{font-weight:600;padding-top:2px}
-@media(max-width:800px){.gal{grid-template-columns:minmax(0,1fr)}.gi,.nw{grid-template-columns:minmax(0,1fr)}}
+.or{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:center;margin-top:26px}.or h3{font-size:25px}.or p{margin-top:12px}.or .d{font-weight:600;margin-top:6px}.or img,.or svg{width:100%;display:block}.or svg{max-width:430px;margin:0 auto}
+@media(max-width:800px){.or{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}.gi,.nw{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band"><div class="w gi"><div><h1>Activities</h1><p class="lead" data-t="activitiesIntro"></p><p><a href="https://www.geoinstitute.org/students/geochallenge">About GeoChallenge</a></p></div>
 <div class="troph"><svg viewBox="0 0 320 170" aria-hidden="true"><path d="M20 150H310M40 162V12" stroke="#fff" stroke-width="2"/><path d="M70 150A62 62 0 0 1 194 150" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M40 118 262 22" stroke="#fff" stroke-width="3"/><path d="M110 150A92 92 0 0 1 294 150" fill="none" stroke="var(--accent)" stroke-width="4" opacity=".55"/></svg><h3 data-t="highlightTitle"></h3><p data-t="highlightText"></p></div></div></section>
 <section id="evs" hidden style="padding-bottom:0"><div class="w"><h2>Upcoming events</h2><div class="ev" id="ev"></div></div></section>
+<section id="ors" hidden style="background:var(--tint)"><div class="w"><h2>Outreach</h2><div id="or"></div></div></section>
 <section><div class="w"><h2 style="margin-bottom:20px">News</h2><div class="seg" id="kd" role="radiogroup" aria-label="Show"></div><div id="nw" style="margin-top:22px"></div></div></section>
 <section id="gal" hidden style="background:var(--tint)"><div class="w"><h2>Photos</h2><div class="gal" id="gl"></div></div></section>
 </main>
@@ -35,6 +37,10 @@
   $('kd').addEventListener('change', e => draw(e.target.value)); draw('');
   const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, up = EVENTS.map((e, i) => ({ ...e, i })).filter(e => e.date >= today || (DRAFT && e.date)).sort((a, b) => a.date < b.date ? -1 : 1);
   if (up.length) { $('evs').hidden = false; $('ev').innerHTML = up.map(e => `<div${E('events.' + e.i)}><h3>${e.url ? `<a href="${link(e.url)}">${esc(e.title)}</a>` : esc(e.title)}</h3><p style="margin-top:6px"><b>${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</b>${e.place ? ', ' + esc(e.place) : ''}</p><p>${esc(e.text)}</p></div>`).join(''); }
+  /* columns of soil and filter paper, shown until a photo is added */
+  const columns = () => { const soil = ['#b98d5c', '#a87b4c', '#c49a69'], one = (x, w, n, h) => { let s = ''; for (let i = 0; i < n; i++) { const y = 262 - (i + 1) * h, d = [0, 2, -1, 1, -2][i % 5]; s += `<rect x="${x + d}" y="${y}" width="${w}" height="${h - 3}" rx="3" fill="${soil[i % 3]}"/>`; for (let k = 0; k < w / 9; k++) s += `<circle cx="${x + d + 5 + (k * 37 + i * 23) % (w - 10)}" cy="${y + 4 + (k * 17 + i * 11) % (h - 11)}" r="1.3" fill="#6b4a28"/>`; s += `<rect x="${x + d - 5}" y="${y + h - 3.5}" width="${w + 10}" height="4" fill="#fff" stroke="#17150f" stroke-width="1"/>`; } return s; }; return `<svg viewBox="0 0 420 300" role="img" aria-label="Drawing of two columns made of layers of soil and filter paper: a tall one, and a short one that carries weights">${one(84, 62, 11, 20)}${one(252, 104, 5, 22)}<rect x="262" y="124" width="84" height="26" fill="#17150f"/><rect x="276" y="98" width="56" height="26" fill="#17150f"/><path d="M297 98v-9h14v9" fill="none" stroke="#17150f" stroke-width="5"/><path d="M24 262H396" stroke="#17150f" stroke-width="2.5"/><path d="M54 42V260M47 51l7-10 7 10M47 251l7 10 7-10" fill="none" stroke="#17150f" stroke-width="2"/><g font-family="inherit" font-size="17" font-weight="650" fill="#17150f" text-anchor="middle"><text x="115" y="287">Tallest</text><text x="304" y="287">Strongest</text></g><path d="M196 155 153 160M196 155 250 190" stroke="#17150f" stroke-width="1.5" fill="none"/><g font-size="15" fill="#17150f"><text x="162" y="130">Filter</text><text x="162" y="147">paper</text></g></svg>`; };
+  const O = (window.CONTENT.outreach || []).map((o, i) => ({ ...o, i })).filter(o => o.title || o.text);
+  if (O.length) { $('ors').hidden = false; $('or').innerHTML = O.map(o => `<article class="or"${E('outreach.' + o.i)}><div><h3>${esc(o.title)}</h3>${o.date ? `<p class="d">${esc(o.date)}</p>` : ''}${paras(o.text)}</div><div>${o.photo ? `<img src="${src(o.photo)}" alt="${esc(o.caption || o.title)}" loading="lazy">${o.caption ? `<p class="small mute">${esc(o.caption)}</p>` : ''}` : o.art === 'columns' ? columns() : ''}</div></article>`).join(''); }
   const g = GALLERY.map((p, i) => ({ ...p, i })).filter(p => p.photo);
   if (g.length) { $('gal').hidden = false; $('gl').innerHTML = g.map(p => `<figure${E('gallery.' + p.i)}><img src="${src(p.photo)}" alt="${esc(p.caption)}" loading="lazy"><figcaption>${esc(p.caption)}</figcaption></figure>`).join(''); }
 }
