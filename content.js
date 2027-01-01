@@ -526,5 +526,134 @@ window.CONTENT = {
       "caption": ""
     }
   ],
-  "gallery": []
+  "gallery": [
+    {
+      "photo": "assets/photos/20221117-095127-mycqc9e0.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20221117-131443-mycqc9ju.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20221117-131716-mycqc9ox.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20230407-113720-mycqc9v2.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20230407-113737-mycqca04.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20231101-104601-mycqca54.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20231101-104606-mycqca9w.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20231101-115704-mycqcaez.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20231101-115709-mycqcajz.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20240223-162810-mycqcaoc.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20240821-111956-mycqcasp.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20240821-112040-mycqcaxq.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20240828-095921-mycqcb2i.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20250704-115754-mycqcb74.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20250929-161050-mycqcbbm.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20250929-164255-mycqcbg6.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20250929-164307-mycqcbln.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20250929-164418-mycqcbpw.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20250929-171341-mycqcbtx.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20251028-125737-mycqcbya.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20260602-111346-mycqcc2m.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20260602-111516-mycqcc70.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20260602-112932-mycqccb6.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20260602-113124-mycqccfj.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/20260602-113241-mycqccjp.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/1000016713-mycqccnh.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/1000016809-mycqccsd.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/1000016810-mycqccxs.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/1000016931-mycqcd23.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/img-3170-mycqcd7y.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/pxl-20260910-153822504-mp-mycqcdd9.jpg",
+      "caption": ""
+    },
+    {
+      "photo": "assets/photos/pxl-20260910-153823557-mycqcdhr.jpg",
+      "caption": ""
+    }
+  ]
 };
