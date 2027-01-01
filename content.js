@@ -437,7 +437,7 @@ window.CONTENT = {
       "group": "alumni",
       "role": "M.S. in Geotechnical Engineering, 2024",
       "topic": "Load duration effects in RAP blends",
-      "photo": "assets/people/20221117-131717-mycp50ia.jpg",
+      "photo": "assets/people/20230706-190742-mycpa1u6.jpg",
       "url": ""
     },
     {
