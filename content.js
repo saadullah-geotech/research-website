@@ -455,7 +455,7 @@ window.CONTENT = {
       "title": "Summer camp for high school students: soil columns",
       "date": "Summer 2026",
       "text": "Dr. Ullah led a hands-on activity in which teams of high school students built columns from layers of soil and filter paper. The teams competed to make the tallest and the strongest column.\n\nThe paper layers help hold the soil together, the same idea behind roads and walls reinforced with geosynthetics.",
-      "photo": "",
+      "photo": "assets/photos/20260602-112746-mycoq5ui.jpg",
       "caption": "",
       "art": "columns"
     }
