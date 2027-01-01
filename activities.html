@@ -14,14 +14,14 @@
 <header class="top" id="top"></header>
 <main>
 <style>
-.gi{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:0}.troph{background:var(--ink);color:var(--on-ink);padding:clamp(24px,3vw,38px)}.troph svg{width:100%;max-width:320px;display:block;margin:0 auto 18px}.troph h3{font-size:25px}.troph p{margin-top:8px}
+.gi{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center;margin-top:0}.troph{background:var(--ink);color:var(--on-ink);padding:clamp(24px,3vw,38px)}.troph img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;margin:0 0 18px}.troph .add{border:2px dashed currentColor;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;margin:0 0 18px;padding:16px;font-weight:600}.troph h3{font-size:25px}.troph p{margin-top:8px}
 .ev{display:grid;gap:14px;margin-top:22px}.ev div{border:1.5px solid var(--ink);padding:18px}
 .nw{display:grid;grid-template-columns:150px minmax(0,1fr);gap:4px 30px;padding:20px 0;border-top:1px solid var(--line)}.nw img{max-width:420px;width:100%;margin-top:12px;display:block}.nw p{margin-top:5px}.gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:24px}.gal figure{margin:0}.gal img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}.gal figcaption{font-size:16px;margin-top:8px}.nw .d{font-weight:600;padding-top:2px}
 .or{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(26px,5vw,64px);align-items:center;margin-top:26px}.or h3{font-size:25px}.or p{margin-top:12px}.or .d{font-weight:600;margin-top:6px}.or img,.or svg{width:100%;display:block}.or svg{max-width:430px;margin:0 auto}
 @media(max-width:800px){.or{grid-template-columns:minmax(0,1fr)}.gal{grid-template-columns:minmax(0,1fr)}.gi,.nw{grid-template-columns:minmax(0,1fr)}}
 </style>
 <section class="band"><div class="w gi"><div><h1>Activities</h1><p class="lead" data-t="activitiesIntro"></p><p><a href="https://www.geoinstitute.org/students/geochallenge">About GeoChallenge</a></p></div>
-<div class="troph"><svg viewBox="0 0 320 170" aria-hidden="true"><path d="M20 150H310M40 162V12" stroke="#fff" stroke-width="2"/><path d="M70 150A62 62 0 0 1 194 150" fill="none" stroke="var(--accent)" stroke-width="4"/><path d="M40 118 262 22" stroke="#fff" stroke-width="3"/><path d="M110 150A92 92 0 0 1 294 150" fill="none" stroke="var(--accent)" stroke-width="4" opacity=".55"/></svg><h3 data-t="highlightTitle"></h3><p data-t="highlightText"></p></div></div></section>
+<div class="troph"><div id="hp"></div><h3 data-t="highlightTitle"></h3><p data-t="highlightText"></p></div></div></section>
 <section id="evs" hidden style="padding-bottom:0"><div class="w"><h2>Upcoming events</h2><div class="ev" id="ev"></div></div></section>
 <section id="ors" hidden style="background:var(--tint)"><div class="w"><h2>Outreach</h2><div id="or"></div></div></section>
 <section><div class="w"><h2 style="margin-bottom:20px">News</h2><div class="seg" id="kd" role="radiogroup" aria-label="Show"></div><div id="nw" style="margin-top:22px"></div></div></section>
@@ -35,6 +35,8 @@
   $('kd').innerHTML = kinds.map(([k, t], i) => `<label><input type="radio" name="k" value="${k}"${i ? '' : ' checked'}><span>${t}</span></label>`).join('');
   const draw = k => $('nw').innerHTML = NEWS.map((n, i) => [n, i]).filter(([n]) => !k || n.kind === k).map(([n, i]) => `<article class="nw"${E('news.' + i)}><div class="d">${esc(n.date)}</div><div><h3>${n.url ? `<a href="${link(n.url)}">${esc(n.title)}</a>` : esc(n.title)}</h3><p>${esc(n.text)}</p>${n.photo ? `<img src="${src(n.photo)}" alt="${esc(n.caption || n.title)}" loading="lazy">${n.caption ? `<p class="small mute">${esc(n.caption)}</p>` : ''}` : ''}</div></article>`).join('');
   $('kd').addEventListener('change', e => draw(e.target.value)); draw('');
+  /* photo of the highlight, chosen in the editor. Without one, only the text shows */
+  $('hp').innerHTML = TEXT.highlightPhoto ? `<img src="${src(TEXT.highlightPhoto)}" alt="${esc(TEXT.highlightTitle)}"${E('text.highlightPhoto')}>` : DRAFT ? `<div class="add"${E('text.highlightPhoto')}>Click here to add a photo</div>` : '';
   const d = new Date(), today = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`, up = EVENTS.map((e, i) => ({ ...e, i })).filter(e => e.date >= today || (DRAFT && e.date)).sort((a, b) => a.date < b.date ? -1 : 1);
   if (up.length) { $('evs').hidden = false; $('ev').innerHTML = up.map(e => `<div${E('events.' + e.i)}><h3>${e.url ? `<a href="${link(e.url)}">${esc(e.title)}</a>` : esc(e.title)}</h3><p style="margin-top:6px"><b>${new Date(e.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}</b>${e.place ? ', ' + esc(e.place) : ''}</p><p>${esc(e.text)}</p></div>`).join(''); }
   /* columns of soil and filter paper, shown until a photo is added */
