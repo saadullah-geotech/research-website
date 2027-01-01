@@ -429,7 +429,7 @@ window.CONTENT = {
       "group": "alumni",
       "role": "M.S. in Geotechnical Engineering, 2024",
       "topic": "Asphalt binder aging and RAP base course",
-      "photo": "",
+      "photo": "assets/people/img-20221118-wa0011-mycpklzf.jpg",
       "url": ""
     },
     {
@@ -445,7 +445,7 @@ window.CONTENT = {
       "group": "alumni",
       "role": "M.S. in Geotechnical Engineering, 2024",
       "topic": "Compaction of foamed glass aggregate",
-      "photo": "",
+      "photo": "assets/people/compressed-mycplltv.jpg",
       "url": ""
     }
   ],
