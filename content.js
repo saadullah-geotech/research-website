@@ -45,7 +45,7 @@ window.CONTENT = {
     "toolsIntro": "Free tools for students, teachers and researchers. They run in your browser, and nothing you enter is sent or stored.",
     "pubsIntro": "Journal papers, conference papers and reports by Dr. Ullah and his students and collaborators.",
     "joinTitle": "Join the group",
-    "joinText": "If you are interested in graduate or undergraduate research in geotechnical engineering at SIUE, write to Dr. Ullah. Say which research topic interests you and why, and attach your CV and an unofficial transcript.",
+    "joinText": "If you are interested in graduate or undergraduate research in geotechnical engineering at SIUE, write to Dr. Ullah at saullah@siue.edu. Say which research topic interests you and why, and attach your CV and an unofficial transcript.",
     "activitiesIntro": "Dr. Ullah advises SIUE's student chapter of the Geo-Institute, the geotechnical institute of the American Society of Civil Engineers. The chapter prepares teams for the national GeoChallenge competitions, held each year at the Geo-Institute's annual conference.",
     "highlightTitle": "Mohr Circle Trophy, 2025",
     "highlightText": "SIUE students placed first in Geo-Prediction at Geotechnical Frontiers 2025."
