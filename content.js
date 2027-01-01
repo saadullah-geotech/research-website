@@ -414,7 +414,7 @@ window.CONTENT = {
       "group": "alumni",
       "role": "M.S. in Geotechnical Engineering, 2026",
       "topic": "Effect of loading frequency on the performance of RAP–virgin aggregate blends",
-      "photo": "",
+      "photo": "assets/people/joy-mycqhpf4.jpg",
       "url": ""
     },
     {
