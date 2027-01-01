@@ -380,7 +380,7 @@ window.CONTENT = {
   "pi": {
     "name": "Saad Ullah, Ph.D., P.E.",
     "role": "Assistant Professor, Department of Civil Engineering",
-    "photo": "",
+    "photo": "assets/people/26559-157-mycp8rr2.jpg",
     "bio": "Dr. Ullah studies how soils, aggregates and recycled materials deform, fail and erode, and turns the test results into design methods. His expertise is in advanced laboratory testing of soils and aggregates, critical state soil mechanics, pavement base courses, geosynthetics, and geotechnical instrumentation and field monitoring.\n\nHis current research covers blends of reclaimed asphalt pavement (RAP) and virgin aggregate as base course, including binder aging and loading frequency; compression and critical state behavior of transitional soils; calibration of soil models such as CASM and Modified Cam Clay; long-term performance of Illinois aggregates; foamed glass aggregate; critical shear stress of cohesive soils for bridge scour; and sustainable alternatives to conventional geosynthetics.\n\nAt SIUE he teaches Statics, the Geotechnical Engineering Lab, Foundation Engineering, Pavement Design and Designing with Geosynthetics. He developed the Geotechnical Instrumentation course, in which students calibrate sensors and program data acquisition systems, and is preparing Geological and Geotechnical Exploration for Spring 2027. He is also developing the online geotechnical tools on this website for teaching. He received the Department of Civil Engineering's Best Teacher Award in 2025."
   },
   "people": [
@@ -405,7 +405,7 @@ window.CONTENT = {
       "group": "alumni",
       "role": "M.S. in Geotechnical Engineering, 2026",
       "topic": "Calibration of soil models: CASM and Modified Cam Clay",
-      "photo": "",
+      "photo": "assets/people/20251008-121130-mycot482.jpg",
       "url": ""
     },
     {
@@ -437,7 +437,7 @@ window.CONTENT = {
       "group": "alumni",
       "role": "M.S. in Geotechnical Engineering, 2024",
       "topic": "Load duration effects in RAP blends",
-      "photo": "",
+      "photo": "assets/people/20221117-131717-mycp50ia.jpg",
       "url": ""
     },
     {
