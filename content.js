@@ -421,7 +421,7 @@ window.CONTENT = {
       "group": "alumni",
       "role": "M.S. in Geotechnical Engineering, 2026",
       "topic": "Sodium alginate biopolymer with fibers as an alternative to geosynthetics for soil stabilization, with Dr. Debanjana Ghosh",
-      "photo": "",
+      "photo": "assets/people/kritika-mycpgvyf.jpg",
       "url": ""
     },
     {
